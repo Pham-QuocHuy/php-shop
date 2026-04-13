@@ -1,0 +1,2 @@
+đã oke toàn bộ trước đó.
+giờ làm tiếp hiển thị số trong admin vs số trong giỏ hàng
