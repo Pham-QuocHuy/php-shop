@@ -237,149 +237,155 @@ $related_products = $related->fetchAll();
 
     <!-- ═══ MAIN ═════════════════════════════════════ -->
     <main>
-        <div class="container">
+        <div class="sticky-side-track">
+            <!-- ═══ SIDE BANNERS ════════════════════════════════════════════ -->
+            <?php include 'includes/side_banners.php'; ?>
 
-            <!-- Breadcrumb -->
-            <nav class="breadcrumb">
-                <a href="index.php"><i data-lucide="home" style="width:14px;height:14px;"></i> Trang chủ</a>
-                <i data-lucide="chevron-right" style="width:14px;height:14px;"></i>
-                <a href="index.php#products">Sản phẩm</a>
-                <i data-lucide="chevron-right" style="width:14px;height:14px;"></i>
-                <span><?php echo htmlspecialchars($p['name']); ?></span>
-            </nav>
+            <div class="container">
 
-            <!-- Product Detail -->
-            <div class="product-detail">
+                <!-- Breadcrumb -->
+                <nav class="breadcrumb">
+                    <a href="index.php"><i data-lucide="home" style="width:14px;height:14px;"></i> Trang chủ</a>
+                    <i data-lucide="chevron-right" style="width:14px;height:14px;"></i>
+                    <a href="index.php#products">Sản phẩm</a>
+                    <i data-lucide="chevron-right" style="width:14px;height:14px;"></i>
+                    <span><?php echo htmlspecialchars($p['name']); ?></span>
+                </nav>
 
-                <!-- ── Ảnh ── -->
-                <div class="detail-img-wrap">
-                    <?php if ($p['image_path']): ?>
-                        <img class="detail-img-main" src="<?php echo htmlspecialchars($p['image_path']); ?>"
-                            alt="<?php echo htmlspecialchars($p['name']); ?>"
-                            onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
-                        <div class="img-placeholder" style="display:none;">
-                            <i data-lucide="image" style="width:64px;height:64px;opacity:0.3;"></i>
-                        </div>
-                    <?php else: ?>
-                        <div class="img-placeholder">
-                            <i data-lucide="image" style="width:64px;height:64px;opacity:0.3;"></i>
-                        </div>
-                    <?php endif; ?>
-                </div>
+                <!-- Product Detail -->
+                <div class="product-detail">
 
-                <!-- ── Thông tin ── -->
-                <div class="detail-info">
-
-                    <!-- Mã sản phẩm -->
-                    <div>
-                        <span class="detail-code">
-                            <i data-lucide="tag" style="width:12px;height:12px;display:inline;"></i>
-                            <?php echo htmlspecialchars($p['product_code']); ?>
-                        </span>
-                    </div>
-
-                    <!-- Tên -->
-                    <h1 class="detail-name"><?php echo htmlspecialchars($p['name']); ?></h1>
-
-                    <!-- Hãng & Quy cách -->
-                    <div class="detail-meta">
-                        <?php if ($p['brand']): ?>
-                            <div class="detail-meta-item">
-                                <span class="label">Thương hiệu</span>
-                                <span class="value"><?php echo htmlspecialchars($p['brand']); ?></span>
+                    <!-- ── Ảnh ── -->
+                    <div class="detail-img-wrap">
+                        <?php if ($p['image_path']): ?>
+                            <img class="detail-img-main" src="<?php echo htmlspecialchars($p['image_path']); ?>"
+                                alt="<?php echo htmlspecialchars($p['name']); ?>"
+                                onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+                            <div class="img-placeholder" style="display:none;">
+                                <i data-lucide="image" style="width:64px;height:64px;opacity:0.3;"></i>
                             </div>
-                        <?php endif; ?>
-                        <?php if ($p['specification']): ?>
-                            <div class="detail-meta-item">
-                                <span class="label">Quy cách</span>
-                                <span class="value"><?php echo htmlspecialchars($p['specification']); ?></span>
-                            </div>
-                        <?php endif; ?>
-                        <div class="detail-meta-item">
-                            <span class="label">Trạng thái</span>
-                            <span class="value" style="color:var(--accent);">✓ Còn hàng</span>
-                        </div>
-                    </div>
-
-                    <!-- Giá -->
-                    <div class="detail-price">
-                        <?php echo number_format($p['price'], 0, ',', '.'); ?>đ
-                    </div>
-
-                    <!-- Mô tả -->
-                    <div class="detail-description">
-                        <h4><i data-lucide="file-text"
-                                style="width:16px;height:16px;display:inline;vertical-align:middle;margin-right:6px;"></i>Mô
-                            tả sản phẩm</h4>
-                        <?php if (!empty($p['description'])): ?>
-                            <p><?php echo nl2br(htmlspecialchars($p['description'])); ?></p>
                         <?php else: ?>
-                            <p style="color:var(--gray);font-style:italic;">Chưa có mô tả cho sản phẩm này.</p>
+                            <div class="img-placeholder">
+                                <i data-lucide="image" style="width:64px;height:64px;opacity:0.3;"></i>
+                            </div>
                         <?php endif; ?>
                     </div>
 
-                    <!-- Nút hành động -->
-                    <div class="detail-actions">
-                        <?php if (!$is_admin): ?>
-                            <?php if ($is_logged): ?>
-                                <button class="btn btn-add-cart-detail" data-product-id="<?php echo $p['id']; ?>"
-                                    id="btnDetailAddCart">
-                                    <i data-lucide="shopping-cart"></i> Thêm vào giỏ hàng
+                    <!-- ── Thông tin ── -->
+                    <div class="detail-info">
+
+                        <!-- Mã sản phẩm -->
+                        <div>
+                            <span class="detail-code">
+                                <i data-lucide="tag" style="width:12px;height:12px;display:inline;"></i>
+                                <?php echo htmlspecialchars($p['product_code']); ?>
+                            </span>
+                        </div>
+
+                        <!-- Tên -->
+                        <h1 class="detail-name"><?php echo htmlspecialchars($p['name']); ?></h1>
+
+                        <!-- Hãng & Quy cách -->
+                        <div class="detail-meta">
+                            <?php if ($p['brand']): ?>
+                                <div class="detail-meta-item">
+                                    <span class="label">Thương hiệu</span>
+                                    <span class="value"><?php echo htmlspecialchars($p['brand']); ?></span>
+                                </div>
+                            <?php endif; ?>
+                            <?php if ($p['specification']): ?>
+                                <div class="detail-meta-item">
+                                    <span class="label">Quy cách</span>
+                                    <span class="value"><?php echo htmlspecialchars($p['specification']); ?></span>
+                                </div>
+                            <?php endif; ?>
+                            <div class="detail-meta-item">
+                                <span class="label">Trạng thái</span>
+                                <span class="value" style="color:var(--accent);">✓ Còn hàng</span>
+                            </div>
+                        </div>
+
+                        <!-- Giá -->
+                        <div class="detail-price">
+                            <?php echo number_format($p['price'], 0, ',', '.'); ?>đ
+                        </div>
+
+                        <!-- Mô tả -->
+                        <div class="detail-description">
+                            <h4><i data-lucide="file-text"
+                                    style="width:16px;height:16px;display:inline;vertical-align:middle;margin-right:6px;"></i>Mô
+                                tả sản phẩm</h4>
+                            <?php if (!empty($p['description'])): ?>
+                                <p><?php echo nl2br(htmlspecialchars($p['description'])); ?></p>
+                            <?php else: ?>
+                                <p style="color:var(--gray);font-style:italic;">Chưa có mô tả cho sản phẩm này.</p>
+                            <?php endif; ?>
+                        </div>
+
+                        <!-- Nút hành động -->
+                        <div class="detail-actions">
+                            <?php if (!$is_admin): ?>
+                                <?php if ($is_logged): ?>
+                                    <button class="btn btn-add-cart-detail" data-product-id="<?php echo $p['id']; ?>"
+                                        id="btnDetailAddCart">
+                                        <i data-lucide="shopping-cart"></i> Thêm vào giỏ hàng
+                                    </button>
+                                <?php else: ?>
+                                    <button class="btn btn-add-cart-detail" id="btnOpenAuth">
+                                        <i data-lucide="log-in"></i> Đăng nhập để mua hàng
+                                    </button>
+                                <?php endif; ?>
+                            <?php endif; ?>
+
+                            <?php if ($is_admin): ?>
+                                <button class="btn btn-feedback-detail btn-edit-product" data-product-id="<?php echo $p['id']; ?>">
+                                    <i data-lucide="edit-3"></i> Chỉnh sửa sản phẩm
                                 </button>
                             <?php else: ?>
-                                <button class="btn btn-add-cart-detail" id="btnOpenAuth">
-                                    <i data-lucide="log-in"></i> Đăng nhập để mua hàng
+                                <button class="btn btn-feedback-detail" id="btnOpenFeedback2">
+                                    <i data-lucide="message-circle"></i> Liên hệ tư vấn
                                 </button>
                             <?php endif; ?>
-                        <?php endif; ?>
+                        </div>
 
-                        <?php if ($is_admin): ?>
-                            <button class="btn btn-feedback-detail btn-edit-product" data-product-id="<?php echo $p['id']; ?>">
-                                <i data-lucide="edit-3"></i> Chỉnh sửa sản phẩm
-                            </button>
-                        <?php else: ?>
-                            <button class="btn btn-feedback-detail" id="btnOpenFeedback2">
-                                <i data-lucide="message-circle"></i> Liên hệ tư vấn
-                            </button>
-                        <?php endif; ?>
                     </div>
-
                 </div>
-            </div>
 
-            <!-- ═══ Sản phẩm liên quan ════════════════ -->
-            <?php if (!empty($related_products)): ?>
-                <div class="related-section">
-                    <h2>Sản phẩm liên quan</h2>
-                    <div class="product-grid">
-                        <?php foreach ($related_products as $rp): ?>
-                            <div class="product-card" data-product-id="<?php echo $rp['id']; ?>">
-                                <div class="product-img">
-                                    <a href="product.php?id=<?php echo $rp['id']; ?>">
-                                        <img src="<?php echo htmlspecialchars($rp['image_path'] ?: 'images/product1.png'); ?>"
-                                            alt="<?php echo htmlspecialchars($rp['name']); ?>">
-                                    </a>
-                                </div>
-                                <div class="product-info">
-                                    <h3>
-                                        <a href="product.php?id=<?php echo $rp['id']; ?>" style="color:inherit;">
-                                            <?php echo htmlspecialchars($rp['name']); ?>
-                                        </a>
-                                    </h3>
-                                    <p class="price"><?php echo number_format($rp['price'], 0, ',', '.'); ?>đ</p>
-                                    <div class="product-actions">
-                                        <a href="product.php?id=<?php echo $rp['id']; ?>" class="btn btn-cart">
-                                            <i data-lucide="eye"></i> <span>Xem chi tiết</span>
+                <!-- ═══ Sản phẩm liên quan ════════════════ -->
+                <?php if (!empty($related_products)): ?>
+                    <div class="related-section">
+                        <h2>Sản phẩm liên quan</h2>
+                        <div class="product-grid">
+                            <?php foreach ($related_products as $rp): ?>
+                                <div class="product-card" data-product-id="<?php echo $rp['id']; ?>">
+                                    <div class="product-img">
+                                        <a href="product.php?id=<?php echo $rp['id']; ?>">
+                                            <img src="<?php echo htmlspecialchars($rp['image_path'] ?: 'images/product1.png'); ?>"
+                                                alt="<?php echo htmlspecialchars($rp['name']); ?>">
                                         </a>
                                     </div>
+                                    <div class="product-info">
+                                        <h3>
+                                            <a href="product.php?id=<?php echo $rp['id']; ?>" style="color:inherit;">
+                                                <?php echo htmlspecialchars($rp['name']); ?>
+                                            </a>
+                                        </h3>
+                                        <p class="price"><?php echo number_format($rp['price'], 0, ',', '.'); ?>đ</p>
+                                        <div class="product-actions">
+                                            <a href="product.php?id=<?php echo $rp['id']; ?>" class="btn btn-cart">
+                                                <i data-lucide="eye"></i> <span>Xem chi tiết</span>
+                                            </a>
+                                        </div>
+                                    </div>
                                 </div>
-                            </div>
-                        <?php endforeach; ?>
+                            <?php endforeach; ?>
+                        </div>
                     </div>
-                </div>
-            <?php endif; ?>
+                <?php endif; ?>
 
+            </div>
         </div>
+
     </main>
 
     <!-- ═══ FOOTER ═══════════════════════════════════ -->

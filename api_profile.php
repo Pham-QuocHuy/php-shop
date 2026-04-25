@@ -66,6 +66,58 @@ if ($action === 'update_profile') {
 
         echo json_encode(['success' => true, 'message' => 'Cập nhật hồ sơ thành công!']);
     } catch (Exception $e) {
+        if ($e->getCode() == 23000) {
+            echo json_encode(['success' => false, 'message' => 'Email hoặc tên đăng nhập đã được sử dụng.']);
+        } else {
+            echo json_encode(['success' => false, 'message' => 'Lỗi hệ thống: ' . $e->getMessage()]);
+        }
+    }
+    exit;
+}
+
+// ── 1.1 Đổi mật khẩu ─────────────────────────────────────
+if ($action === 'change_password') {
+    $old_password = $_POST['old_password'] ?? '';
+    $new_password = $_POST['new_password'] ?? '';
+    $confirm_password = $_POST['confirm_password'] ?? '';
+
+    if (!$old_password || !$new_password || !$confirm_password) {
+        echo json_encode(['success' => false, 'message' => 'Vui lòng nhập đầy đủ thông tin mật khẩu.']);
+        exit;
+    }
+
+    if ($new_password !== $confirm_password) {
+        echo json_encode(['success' => false, 'message' => 'Mật khẩu mới và xác nhận mật khẩu không khớp.']);
+        exit;
+    }
+
+    // Kiểm tra độ phức tạp: 8 ký tự, hoa, thường, số, ký tự đặc biệt
+    $password_regex = '/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/';
+    if (!preg_match($password_regex, $new_password)) {
+        echo json_encode([
+            'success' => false, 
+            'message' => 'Mật khẩu mới phải có ít nhất 8 ký tự, bao gồm chữ hoa, chữ thường, số và ký tự đặc biệt.'
+        ]);
+        exit;
+    }
+
+    // Lấy mật khẩu cũ để kiểm tra
+    $stmt = $pdo->prepare("SELECT password FROM users WHERE id = ?");
+    $stmt->execute([$user_id]);
+    $user = $stmt->fetch();
+
+    if (!$user || !password_verify($old_password, $user['password'])) {
+        echo json_encode(['success' => false, 'message' => 'Mật khẩu hiện tại không chính xác.']);
+        exit;
+    }
+
+    try {
+        $hashed_password = password_hash($new_password, PASSWORD_DEFAULT);
+        $stmt = $pdo->prepare("UPDATE users SET password = ? WHERE id = ?");
+        $stmt->execute([$hashed_password, $user_id]);
+
+        echo json_encode(['success' => true, 'message' => 'Đổi mật khẩu thành công!']);
+    } catch (Exception $e) {
         echo json_encode(['success' => false, 'message' => 'Lỗi: ' . $e->getMessage()]);
     }
     exit;

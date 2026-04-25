@@ -23,7 +23,16 @@
         <div class="footer-col">
             <h3>Thông Tin Liên Hệ</h3>
             <ul class="contact-info">
-                <li><i data-lucide="map-pin"></i> 134 tổ dân khối 5, P. Khánh Xuân, TP. BMT, Đắk Lắk</li>
+                <!-- <div id="map" style="height: 400px;"></div>
+
+<script>
+var map = L.map('map').setView([10.762622, 106.660172], 13); // TP.HCM
+
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; OpenStreetMap contributors'
+}).addTo(map);
+</script> -->
+                <?php include '../includes/map.php'; ?>
                 <li><i data-lucide="phone"></i> 035 990 1563</li>
                 <li><i data-lucide="mail"></i> phamquochuy28102004@gmail.com</li>
             </ul>
@@ -50,11 +59,11 @@
                 <div class="input-group"><i data-lucide="lock"></i><input type="password" name="password"
                         placeholder="Mật khẩu" required></div>
                 <button type="submit" id="loginBtn" class="btn full"><span>Đăng nhập</span></button>
-                
+
                 <div class="auth-divider">
                     <span>Hoặc đăng nhập với</span>
                 </div>
-                
+
                 <a href="google_login.php" class="btn btn-google full">
                     <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google">
                     <span>Đăng nhập qua Google</span>

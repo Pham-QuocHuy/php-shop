@@ -384,17 +384,20 @@ img {
 }
 
 .product-img {
-    position: relative;
-    height: 250px;
+    width: 100%;
+    height: 250px;          /* chỉnh theo layout bạn */
+    display: flex;
+    align-items: center;
+    justify-content: center;
     overflow: hidden;
-    background: #f1f5f9;
+    background: #f8fafc;    
 }
 
 .product-img img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: var(--transition);
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;    /* QUAN TRỌNG */
+    display: block;
 }
 
 .product-card:hover .product-img img {
@@ -1084,3 +1087,82 @@ img {
     width: 20px;
     height: 20px;
 }
+
+/* 6. Sticky Side Banners */
+.sticky-side-track {
+    position: relative;
+    /* This container will define the scrolling range for banners */
+}
+
+.side-banners-wrapper {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* Allow clicks to pass through to content */
+    z-index: 900;
+}
+
+.side-banner {
+    position: sticky;
+    top: 100px; /* Offset from header when sticking */
+    width: 160px;
+    height: 600px;
+    overflow: hidden;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    background: var(--white);
+    transition: var(--transition);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    pointer-events: auto; /* Re-enable clicks for banners */
+}
+
+.side-banner.side-left {
+    float: left;
+    margin-left: calc(50% - 600px - 160px - 30px);
+}
+
+.side-banner.side-right {
+    float: right;
+    margin-right: calc(50% - 600px - 160px - 30px);
+}
+
+.banner-slide-track {
+    display: flex;
+    flex-direction: column;
+    animation: verticalSlide 12s infinite ease-in-out;
+}
+
+.banner-item {
+    display: block;
+    width: 160px;
+    height: 600px;
+    flex-shrink: 0;
+}
+
+.banner-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: var(--transition);
+}
+
+.banner-item:hover img {
+    transform: scale(1.05);
+    filter: brightness(1.1);
+}
+
+@keyframes verticalSlide {
+    0%, 15% { transform: translateY(0); }
+    25%, 65% { transform: translateY(-600px); }
+    75%, 100% { transform: translateY(-1200px); }
+}
+
+/* Hide side banners on smaller screens */
+@media (max-width: 1520px) {
+    .side-banner {
+        display: none;
+    }
+}
+

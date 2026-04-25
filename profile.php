@@ -116,6 +116,53 @@ $site_name = "Phạm Quốc Huy";
                         </button>
                     </div>
                 </form>
+
+                <!-- Change Password Section -->
+                <div class="profile-main-header" style="margin-top: 40px; border-top: 1px solid #f1f5f9; padding-top: 30px;">
+                    <h2>Bảo mật tài khoản</h2>
+                    <p class="text-muted">Quản lý các thiết lập bảo mật cho tài khoản của bạn</p>
+                </div>
+
+                <?php if (!empty($user_data['google_id'])): ?>
+                    <!-- Thông báo cho User Google -->
+                    <div class="auth-message success" style="padding: 20px; display: flex; align-items: center; gap: 15px;">
+                        <i data-lucide="info" style="color: var(--primary); width: 24px; height: 24px;"></i>
+                        <div>
+                            <strong style="display: block; margin-bottom: 4px;">Tài khoản liên kết Google</strong>
+                            <p style="font-size: 0.85rem; color: var(--gray); margin: 0;">
+                                Bạn đang đăng nhập bằng tài khoản Google. Hệ thống không yêu cầu mật khẩu riêng cho loại tài khoản này.
+                            </p>
+                        </div>
+                    </div>
+                <?php else: ?>
+                    <form id="passwordForm">
+                        <div class="profile-form-grid">
+                            <div class="form-group">
+                                <label>Mật khẩu hiện tại</label>
+                                <input type="password" name="old_password" required placeholder="••••••••">
+                            </div>
+                            <div class="form-group" style="grid-column: span 1;">
+                                <label>Mật khẩu mới</label>
+                                <input type="password" id="new_password" name="new_password" required placeholder="••••••••">
+                                <small class="text-muted" style="font-size: 0.75rem; display: block; margin-top: 5px;">
+                                    Ít nhất 8 ký tự, bao gồm chữ hoa, thường, số và ký tự đặc biệt.
+                                </small>
+                            </div>
+                            <div class="form-group">
+                                <label>Xác nhận mật khẩu mới</label>
+                                <input type="password" name="confirm_password" required placeholder="••••••••">
+                            </div>
+                        </div>
+
+                        <div id="passwordMessage" class="auth-message" style="margin-top:20px;"></div>
+
+                        <div class="profile-actions">
+                            <button type="submit" id="btnChangePassword" class="btn btn-outline" style="padding:12px 30px;">
+                                Đổi mật khẩu
+                            </button>
+                        </div>
+                    </form>
+                <?php endif; ?>
             </section>
         </div>
     </main>
@@ -190,6 +237,60 @@ $site_name = "Phạm Quốc Huy";
                 if (data.success) {
                     showToast('🎉 Hồ sơ đã được cập nhật!');
                     setTimeout(() => { window.location.reload(); }, 1500);
+                }
+            } catch (err) {
+                msg.classList.add('error');
+                msg.textContent = 'Lỗi kết nối. Vui lòng thử lại.';
+            } finally {
+                btn.disabled = false;
+                btn.textContent = origText;
+            }
+        });
+
+        // Password change logic
+        const passwordForm = document.getElementById('passwordForm');
+        if (passwordForm) {
+            passwordForm.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                const btn = document.getElementById('btnChangePassword');
+            const msg = document.getElementById('passwordMessage');
+            const origText = btn.textContent;
+            
+            const newPass = this.new_password.value;
+            const confirmPass = this.confirm_password.value;
+
+            // Password complexity check: 8+ chars, upper, lower, digit, special
+            const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
+            if (!passwordRegex.test(newPass)) {
+                msg.className = 'auth-message error';
+                msg.textContent = 'Mật khẩu phải có ít nhất 8 ký tự, bao gồm chữ hoa, chữ thường, số và ký tự đặc biệt.';
+                return;
+            }
+
+            if (newPass !== confirmPass) {
+                msg.className = 'auth-message error';
+                msg.textContent = 'Mật khẩu xác nhận không khớp.';
+                return;
+            }
+
+            btn.disabled = true;
+            btn.textContent = 'Đang xử lý...';
+            msg.className = 'auth-message';
+            msg.textContent = '';
+
+            const fd = new FormData(this);
+            fd.append('action', 'change_password');
+
+            try {
+                const res = await fetch('api_profile.php', { method: 'POST', body: fd });
+                const data = await res.json();
+                
+                msg.classList.add(data.success ? 'success' : 'error');
+                msg.textContent = data.message;
+                
+                if (data.success) {
+                    showToast('✅ Đã đổi mật khẩu thành công!');
+                    this.reset();
                 }
             } catch (err) {
                 msg.classList.add('error');

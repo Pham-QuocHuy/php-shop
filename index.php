@@ -39,6 +39,9 @@ if (empty($products)) {
     <script src="https://unpkg.com/lucide@latest"></script>
     <link rel="stylesheet" href="assets/style.css" />
     <link rel="stylesheet" href="assets/css/auth.css" />
+    <!-- nhúng leaflet.js
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script> -->
 </head>
 
 <body>
@@ -49,80 +52,87 @@ if (empty($products)) {
     <main>
         <!-- ═══ BANNER SLIDER ══════════════════════════════════════════ -->
         <?php include 'banner.php'; ?>
+    
+        <div class="sticky-side-track">
+            <!-- ═══ SIDE BANNERS ════════════════════════════════════════════ -->
+            <?php include 'includes/side_banners.php'; ?>
 
-        <!-- ═══ PRODUCTS ═══════════════════════════════════════════════ -->
-        <!-- ═══ SẢN PHẨM NỔI BẬT ═══════════════════════════════════════════════ -->
-        <section class="product-sessions container" id="products">
-            <div class="section-header">
-                <h2>Sản Phẩm Nổi Bật</h2>
-                <div class="line"></div>
-            </div>
+            <!-- ═══ PRODUCTS ═══════════════════════════════════════════════ -->
+            <!-- ═══ SẢN PHẨM NỔI BẬT ═══════════════════════════════════════════════ -->
+            <section class="product-sessions container" id="products">
+                <div class="section-header">
+                    <h2>Sản Phẩm Nổi Bật</h2>
+                    <div class="line"></div>
+                </div>
 
-            <div class="product-grid">
-                <?php foreach ($products as $p): ?>
-                    <div class="product-card" id="product-<?php echo $p['id']; ?>" data-product-id="<?php echo $p['id']; ?>"
-                        data-name="<?php echo htmlspecialchars($p['name']); ?>">
+                <div class="product-grid">
+                    <?php foreach ($products as $p): ?>
+                        <div class="product-card" id="product-<?php echo $p['id']; ?>" data-product-id="<?php echo $p['id']; ?>"
+                            data-name="<?php echo htmlspecialchars($p['name']); ?>">
 
-                        <div class="product-img">
-                            <a href="<?php echo $p['id'] > 0 ? 'product.php?id=' . $p['id'] : '#'; ?>">
-                                <img src="<?php echo htmlspecialchars($p['image_path'] ?: 'images/product1.png'); ?>"
-                                    alt="<?php echo htmlspecialchars($p['name']); ?>" loading="lazy">
-                            </a>
-                            <?php if (!$is_admin): ?>
-                                <div class="product-overlay">
-                                    <button class="btn-icon btn-cart-icon" title="Thêm vào giỏ" aria-label="Thêm vào giỏ hàng">
-                                        <i data-lucide="shopping-cart"></i>
-                                    </button>
-                                </div>
-                            <?php endif; ?>
-                        </div>
-
-                        <div class="product-info">
-                            <p class="product-code"><?php echo htmlspecialchars($p['product_code']); ?></p>
-                            <h3>
-                                <a href="<?php echo $p['id'] > 0 ? 'product.php?id=' . $p['id'] : '#'; ?>"
-                                    style="color:inherit;text-decoration:none;"
-                                    onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='inherit'">
-                                        <?php echo htmlspecialchars($p['name']); ?>
+                            <div class="product-img">
+                                <a href="<?php echo $p['id'] > 0 ? 'product.php?id=' . $p['id'] : '#'; ?>">
+                                    <img src="<?php echo htmlspecialchars($p['image_path'] ?: 'images/product1.png'); ?>"
+                                        alt="<?php echo htmlspecialchars($p['name']); ?>" loading="lazy">
                                 </a>
-                            </h3>
-                            <p class="product-meta">
-                                <span><?php echo htmlspecialchars($p['brand']); ?></span> ·
-                                <span><?php echo htmlspecialchars($p['specification']); ?></span>
-                            </p>
-                            <p class="price"><?php echo number_format($p['price'], 0, ',', '.'); ?>đ</p>
-
-                            <div class="product-actions">
                                 <?php if (!$is_admin): ?>
-                                    <button class="btn btn-cart" aria-label="Thêm vào giỏ hàng">
-                                        <i data-lucide="shopping-basket"></i> <span>Thêm vào giỏ</span>
-                                    </button>
-                                <?php endif; ?>
-                                <?php if ($is_admin): ?>
-                                    <button class="btn btn-contact btn-edit-product" data-product-id="<?php echo $p['id']; ?>" aria-label="Sửa sản phẩm">
-                                        <i data-lucide="edit-3"></i> <span>Sửa SP</span>
-                                    </button>
-                                <?php else: ?>
-                                    <button class="btn btn-contact" id="btnOpenFeedbackCard" aria-label="Liên hệ">
-                                        <i data-lucide="message-circle"></i> <span>Liên hệ</span>
-                                    </button>
+                                    <div class="product-overlay">
+                                        <button class="btn-icon btn-cart-icon" title="Thêm vào giỏ" aria-label="Thêm vào giỏ hàng">
+                                            <i data-lucide="shopping-cart"></i>
+                                        </button>
+                                    </div>
                                 <?php endif; ?>
                             </div>
+
+                            <div class="product-info">
+                                <p class="product-code"><?php echo htmlspecialchars($p['product_code']); ?></p>
+                                <h3>
+                                    <a href="<?php echo $p['id'] > 0 ? 'product.php?id=' . $p['id'] : '#'; ?>"
+                                        style="color:inherit;text-decoration:none;"
+                                        onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='inherit'">
+                                        <?php echo htmlspecialchars($p['name']); ?>
+                                    </a>
+                                </h3>
+                                <p class="product-meta">
+                                    <span><?php echo htmlspecialchars($p['brand']); ?></span> ·
+                                    <span><?php echo htmlspecialchars($p['specification']); ?></span>
+                                </p>
+                                <p class="price"><?php echo number_format($p['price'], 0, ',', '.'); ?>đ</p>
+
+                                <div class="product-actions">
+                                    <?php if (!$is_admin): ?>
+                                        <button class="btn btn-cart" aria-label="Thêm vào giỏ hàng">
+                                            <i data-lucide="shopping-basket"></i> <span>Thêm vào giỏ</span>
+                                        </button>
+                                    <?php endif; ?>
+                                    <?php if ($is_admin): ?>
+                                        <button class="btn btn-contact btn-edit-product" data-product-id="<?php echo $p['id']; ?>"
+                                            aria-label="Sửa sản phẩm">
+                                            <i data-lucide="edit-3"></i> <span>Sửa SP</span>
+                                        </button>
+                                    <?php else: ?>
+                                        <button class="btn btn-contact" id="btnOpenFeedbackCard" aria-label="Liên hệ">
+                                            <i data-lucide="message-circle"></i> <span>Liên hệ</span>
+                                        </button>
+                                    <?php endif; ?>
+                                </div>
+                            </div>
                         </div>
-                    </div>
-                <?php endforeach; ?>
-            </div>
-        </section>
-           <!-- ═══ SẢN PHẨM BÁN CHẠY ═══════════════════════════════════════════════ -->
-        <?php include './includes/top_products.php'; ?>
-        <!-- ═══ SẢN PHẨM GIẢM GIÁ ═══════════════════════════════════════════════ -->
-        <?php include './includes/discount_products.php'; ?>
-        <!-- ═══ SẢN PHẨM LOẠI TỰ ĐẶT TÊN ═══════════════════════════════════════════════ -->
-        <?php include './includes/loai_products.php'; ?>
-        <!-- ═══ SẢN PHẨM LOẠI TỰ ĐẶT TÊN 2 ═══════════════════════════════════════════════ -->
-        <?php include './includes/loaicopy_products.php'; ?>
+                    <?php endforeach; ?>
+                </div>
+            </section>
+            <!-- ═══ SẢN PHẨM BÁN CHẠY ═══════════════════════════════════════════════ -->
+            <?php include './includes/top_products.php'; ?>
+            <!-- ═══ SẢN PHẨM GIẢM GIÁ ═══════════════════════════════════════════════ -->
+            <?php include './includes/discount_products.php'; ?>
+            <!-- ═══ SẢN PHẨM LOẠI TỰ ĐẶT TÊN ═══════════════════════════════════════════════ -->
+            <?php include './includes/loai_products.php'; ?>
+            <!-- ═══ SẢN PHẨM LOẠI TỰ ĐẶT TÊN 2 ═══════════════════════════════════════════════ -->
+            <?php include './includes/loaicopy_products.php'; ?>
+        </div>
+
     </main>
-     <!-- ═══ FOOTER  ═══════════════════════════════════════════════ -->
+    <!-- ═══ FOOTER  ═══════════════════════════════════════════════ -->
     <?php include 'footer.php'; ?>
 
     <!-- ═══ SCRIPTS ═════════════════════════════════════════════════════ -->
